@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11110f">
+<meta name="description" content="CREEKVIEW restaurant table reservations">
+<link rel="manifest" href="manifest.webmanifest">
+<title>CREEKVIEW | Table Reservations</title>
+<style>
+:root{--bg:#10110f;--panel:#191a17;--panel2:#20211d;--gold:#d7b56d;--gold2:#f0d79b;--text:#f5f1e8;--muted:#aaa69b;--line:#37372f;--green:#9dbb8c;--red:#d98d83}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#29251b 0,#10110f 48%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1080px;margin:auto;padding:20px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 24px}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border:1px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:22px}.brand b{display:block;letter-spacing:2px;font-family:Georgia,serif;font-size:18px}.brand small{color:var(--gold);letter-spacing:2px;font-size:10px}.nav{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:12px}.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17150f;border:0;font-weight:750}.btn.ghost{background:transparent}.btn:focus,input:focus,select:focus{outline:2px solid var(--gold);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding:30px 0 26px}.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:11px;font-weight:700}.hero h1{font:clamp(38px,7vw,66px)/1.02 Georgia,serif;margin:12px 0}.hero h1 em{color:var(--gold2);font-weight:400}.hero p{color:var(--muted);max-width:490px}.hero-art{min-height:250px;border-radius:22px;border:1px solid #625237;background:linear-gradient(145deg,#4a3922aa,#171814cc),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1100&q=80') center/cover;display:flex;align-items:end;padding:20px}.hero-art span{background:#11110fce;border:1px solid #79633d;border-radius:12px;padding:9px 13px;color:var(--gold2);font:italic 17px Georgia}
+.grid{display:grid;grid-template-columns:1fr .8fr;gap:18px}.card{background:linear-gradient(145deg,#1c1d19,#151612);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 16px 40px #0003}.card h2{font:26px Georgia,serif;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{color:#d6d0c2;font-size:12px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:#10110f;color:var(--text);padding:12px}.field textarea{min-height:76px;resize:vertical}.wide{width:100%;margin-top:16px;padding:14px}.info{display:grid;gap:12px}.infoitem{display:flex;gap:12px;align-items:flex-start;padding:13px;border:1px solid var(--line);border-radius:14px;background:#ffffff04}.ico{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#d7b56d18;color:var(--gold);flex:none}.infoitem b{display:block;font-size:13px}.infoitem small{color:var(--muted)}.notice{font-size:12px;color:var(--muted);margin-top:12px}.status{padding:3px 9px;border-radius:20px;font-size:11px;background:#d7b56d20;color:var(--gold2);display:inline-block}.hidden{display:none!important}.adminhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stat{padding:14px;border:1px solid var(--line);border-radius:14px;background:#ffffff05}.stat strong{font:28px Georgia;color:var(--gold2);display:block}.stat small{color:var(--muted)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--gold);font-weight:600}.actions{display:flex;gap:6px}.tiny{padding:6px 9px;font-size:11px;border-radius:8px}.empty{text-align:center;color:var(--muted);padding:26px}.eventsection{margin:0 0 22px}.eventsection h2{font:25px Georgia;margin:0 0 12px;color:var(--gold2)}.eventlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.eventcard{display:grid;grid-template-columns:120px 1fr;gap:12px;border:1px solid #725c35;border-radius:16px;overflow:hidden;background:#201c14;min-width:0}.eventcard img{width:100%;height:130px;object-fit:cover}.eventcopy{padding:12px 12px 12px 0;min-width:0}.eventcopy b{display:block;color:var(--gold2);font:20px Georgia}.eventcopy p{margin:5px 0;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.eventcopy small{color:var(--gold)}.brand .mark img{width:100%;height:100%;object-fit:cover;border-radius:13px}.customgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.preview{width:72px;height:72px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:none}.eventadminrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:8px}.settingsdivider{border:0;border-top:1px solid var(--line);margin:20px 0}.settingshint{font-size:12px;color:var(--muted);line-height:1.5;margin:7px 0 0}.field input,.field textarea{transition:border-color .2s,box-shadow .2s}.field input:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c6a15a22;outline:none}.infoitem a{overflow-wrap:anywhere}.eventadminrow small{display:block;color:var(--muted)}.footer{border-top:1px solid var(--line);margin-top:28px;padding-top:18px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.eventlist{grid-template-columns:1fr}.eventcard{grid-template-columns:100px 1fr}.eventcard img{height:120px}.customgrid{grid-template-columns:1fr}.hero{grid-template-columns:1fr;padding-top:10px}.hero-art{min-height:190px}.grid{grid-template-columns:1fr}.shell{padding:14px 13px 35px}.card{padding:18px}.top{align-items:flex-start}.brand b{font-size:15px}.nav .btn{padding:8px 10px;font-size:12px}}
+@media(max-width:420px){.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:10px}.stat strong{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="mark" id="brandMark">B</div><div><b id="restaurantName">CREEKVIEW</b><small id="restaurantTagline">DINING • MOMENTS • MEMORIES</small></div></div>
+ <nav class="nav"><button class="btn ghost" id="homeBtn">Reserve a Table</button><button class="btn" id="adminBtn">Admin</button></nav>
+</header>
+<main id="customerView">
+ <section id="eventsSection" class="eventsection hidden"><h2>Upcoming Events</h2><div id="customerEvents" class="eventlist"></div></section>
+ <section class="hero">
+  <div><div class="eyebrow" id="heroEyebrow">A table is waiting</div><h1 id="heroHeading">Make it a <em>beautiful</em><br> dining moment.</h1><p id="heroDescription">Reserve your table at CREEKVIEW. Choose your date, time and party size in just a few steps.</p><span class="status">Reservations open</span></div>
+  <div class="hero-art" id="heroArt"><span>Good food. Great company.</span></div>
+ </section>
+ <section class="grid">
+  <div class="card">
+   <h2>Book your table</h2><p class="sub">Share a few details and send your reservation request.</p>
+   <form id="bookingForm">
+    <div class="formgrid">
+     <div class="field"><label for="name">Full name *</label><input id="name" required maxlength="70" placeholder="Your name"></div>
+     <div class="field"><label for="phone">Mobile number *</label><input id="phone" required inputmode="tel" maxlength="15" placeholder="10-digit number"></div>
+     <div class="field"><label for="date">Booking date *</label><input id="date" type="date" required></div>
+     <div class="field"><label for="time">Preferred time *</label><select id="time" required><option value="">Choose time</option><option>11:00 AM</option><option>11:30 AM</option><option>12:00 PM</option><option>12:30 PM</option><option>01:00 PM</option><option>01:30 PM</option><option>02:00 PM</option><option>02:30 PM</option><option>03:00 PM</option><option>05:00 PM</option><option>05:30 PM</option><option>06:00 PM</option><option>06:30 PM</option><option>07:00 PM</option><option>07:30 PM</option><option>08:00 PM</option><option>08:30 PM</option><option>09:00 PM</option><option>09:30 PM</option><option>10:00 PM</option></select></div>
+     <div class="field"><label for="guests">Number of guests *</label><select id="guests" required><option value="">Select guests</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>More than 10</option></select></div>
+     <div class="field full"><label for="requests">Special request (optional)</label><textarea id="requests" maxlength="300" placeholder="Celebration, seating preference, or other note"></textarea></div>
+    </div>
+    <button class="btn gold wide" type="submit">Request a Reservation →</button>
+    <p class="notice">Your request is sent to our online booking database. The restaurant will contact you to confirm.</p>
+   </form>
+   <div id="confirmation" class="hidden" aria-live="polite"></div>
+  </div>
+  <aside class="card">
+   <h2>Visit us</h2><p class="sub">We look forward to welcoming you.</p>
+   <div class="info">
+    <div class="infoitem"><div class="ico">⌖</div><div><b>Our location</b><small id="contactAddress">1st Floor, Aligh Chamber, Behind Hanuman Temple, Majiwada, Near Golden Park Naka, Thane West, Thane, Maharashtra 400601, India</small></div></div>
+    <div class="infoitem"><div class="ico">☎</div><div><b>Call / Contact</b><small><a id="contactPhoneLink" href="tel:9609751696" style="color:inherit;text-decoration:none"><span id="contactPhone">9609751696</span></a></small></div></div>
+    <div class="infoitem"><div class="ico">◷</div><div><b>Reservation hours</b><small>Choose an available time in the booking form. Final confirmation is subject to the restaurant.</small></div></div>
+   </div>
+   <a id="directionsBtn" class="btn gold wide" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=BOOMBY%20DOOR%2C%201st%20Floor%2C%20Aligh%20Chamber%2C%20Majiwada%2C%20Thane%20West%2C%20Thane%2C%20Maharashtra%20400601">Get Directions ↗</a>
+   <a id="whatsappBtn" class="btn wide" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/919609751696?text=Hello%20BOOMBY%20DOOR%2C%20I%20have%20a%20table%20reservation%20query." target="_blank" rel="noopener">Chat on WhatsApp</a>
+  </aside>
+ </section>
+</main>
+<section id="adminView" class="hidden">
+ <div class="card">
+  <div class="adminhead"><div><div class="eyebrow">Restaurant management</div><h2>Admin dashboard</h2><p class="sub">Manage reservation requests stored in the shared online database.</p></div><button class="btn ghost" id="backBtn">← Customer view</button></div>
+  <div id="loginBox"><div class="field" style="max-width:360px"><label for="adminEmail">Admin email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email"></div><div class="field" style="max-width:360px;margin-top:10px"><label for="adminPassword">Admin password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Supabase Auth password"></div><button class="btn gold" id="loginBtn" style="margin-top:12px">Secure Admin Login</button><p class="notice">Secure login is handled by Supabase Authentication.</p></div>
+  <div id="dashboard" class="hidden">
+   <div class="adminhead" style="margin:10px 0 14px"><h2 style="font-size:21px">Manage your restaurant</h2><button class="btn tiny" id="customTabBtn">Website & Events Settings</button></div>
+   <section id="customPanel" class="card hidden" style="padding:18px;margin-bottom:18px">
+    <h2 style="font-size:22px">Website settings</h2><p class="sub">Change the restaurant identity and manage customer-facing event announcements.</p>
+    <div class="customgrid">
+     <div class="field"><label for="restaurantNameInput">Restaurant name</label><input id="restaurantNameInput" maxlength="60" placeholder="CREEKVIEW"></div>
+     <div class="field"><label for="taglineInput">Tagline</label><input id="taglineInput" maxlength="90" placeholder="DINING • MOMENTS • MEMORIES"></div>
+     <div class="field"><label for="logoUpload">Restaurant logo / icon</label><input id="logoUpload" type="file" accept="image/*"><img id="logoPreview" class="preview" alt="Logo preview"></div>
+     <div class="field"><label for="bgUpload">Homepage background image</label><input id="bgUpload" type="file" accept="image/*"><img id="bgPreview" class="preview" alt="Background preview"></div>
+     <div class="field"><label for="heroEyebrowInput">Homepage small heading</label><input id="heroEyebrowInput" maxlength="60" placeholder="A table is waiting"></div>
+     <div class="field"><label for="heroHeadingInput">Homepage main heading</label><input id="heroHeadingInput" maxlength="100" placeholder="Make it a beautiful dining moment"></div>
+     <div class="field full"><label for="heroDescriptionInput">Homepage description</label><textarea id="heroDescriptionInput" maxlength="250" placeholder="Short description for customers"></textarea></div>
+    </div>
+    <h3 style="font:20px Georgia;color:var(--gold2);margin:22px 0 10px">Contact & Location</h3>
+    <div class="customgrid">
+     <div class="field"><label for="contactPhoneInput">Restaurant contact / call number</label><input id="contactPhoneInput" type="tel" maxlength="24" placeholder="+91 9609751696"></div>
+     <div class="field"><label for="whatsappInput">WhatsApp number (with country code)</label><input id="whatsappInput" type="tel" maxlength="24" placeholder="+91 9609751696"></div>
+     <div class="field full"><label for="addressInput">Full restaurant address</label><textarea id="addressInput" maxlength="300" placeholder="Enter complete restaurant address"></textarea></div>
+    </div>
+    <div class="actions" style="margin-top:14px"><button class="btn gold" id="saveBrandBtn">Save website settings</button></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+    <h2 style="font-size:22px">Add a new event</h2><p class="sub">For example: singer night, New Year celebration, live music or festival.</p>
+    <div class="customgrid">
+     <div class="field"><label for="eventName">Event title *</label><input id="eventName" maxlength="70" placeholder="Live Singer Night / New Year Party"></div>
+     <div class="field"><label for="singerName">Singer / performer name (optional)</label><input id="singerName" maxlength="70" placeholder="Singer name"></div>
+     <div class="field"><label for="eventDateInput">Event date *</label><input id="eventDateInput" type="date"></div>
+     <div class="field"><label for="eventTimeInput">Event time</label><input id="eventTimeInput" type="time"></div>
+     <div class="field full"><label for="eventDescription">Event details</label><textarea id="eventDescription" maxlength="300" placeholder="Tell customers what is happening"></textarea></div>
+     <div class="field"><label for="eventUpload">Event photo / poster</label><input id="eventUpload" type="file" accept="image/*"><img id="eventPreview" class="preview" alt="Event preview"></div>
+    </div>
+    <div class="actions" style="margin-top:14px;flex-wrap:wrap"><button class="btn gold" id="saveEventBtn">Add event</button><button class="btn" id="cancelEditBtn">Clear form</button></div>
+    <p class="notice">You can add many events, edit them or remove them. Upcoming events appear on the customer homepage. Image uploads are limited to 1.8 MB each.</p>
+    <h2 style="font-size:20px;margin-top:20px">Manage saved events</h2><div id="adminEventsList"></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+    <h2 style="font-size:20px">Admin password</h2><div class="field" style="max-width:360px"><label for="newPin">Change admin password / PIN</label><input id="newPin" type="password" minlength="4" maxlength="32" placeholder="New password (4+ characters)"></div>
+    <div class="actions" style="margin-top:12px"><button class="btn" id="savePasswordBtn">Update password</button></div>
+    <p class="notice">Settings and events are saved in this browser on this device. For updates across different phones, a secure server and shared database are required.</p>
+   </section>
+   <div class="stats"><div class="stat"><strong id="totalCount">0</strong><small>Total requests</small></div><div class="stat"><strong id="pendingCount">0</strong><small>Pending</small></div><div class="stat"><strong id="confirmedCount">0</strong><small>Confirmed</small></div></div>
+   <div class="adminhead"><h2 style="font-size:21px">Reservations</h2><div class="actions"><button class="btn tiny" id="exportBtn">Export CSV</button><button class="btn tiny" id="logoutBtn">Lock</button></div></div>
+   <div class="tablewrap"><table><thead><tr><th>Guest</th><th>Date & time</th><th>Guests</th><th>Contact</th><th>Status</th><th>Actions</th></tr></thead><tbody id="bookingRows"></tbody></table></div>
+   <div id="noBookings" class="empty">No reservations yet. New online booking requests will appear here.</div>
+   <p class="notice">Bookings are stored in the shared Supabase database. Confirm availability with the customer before marking a request Confirmed.</p>
+  </div>
+ </div>
+</section>
+<footer class="footer"><span>© <span id="year"></span> <span id="footerRestaurantName">CREEKVIEW</span></span><span>Premium table reservations</span></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// CREEKVIEW: paste your PUBLIC anon/publishable key below. Never use service_role/secret key.
+const SUPABASE_URL = "https://himjvroafpmbjneahtca.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_ZrZQig6wZU2LJymWaAdmEQ_7bQdj4XU";
+const TABLE = "restaurant_bookings";
+const $ = id => document.getElementById(id);
+const db = (!SUPABASE_ANON_KEY.includes("PASTE_"))
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+let adminUser = null;
+$("year").textContent = new Date().getFullYear();
+$("date").min = new Date().toLocaleDateString("en-CA");
+
+function show(view) {
+  $("customerView").classList.toggle("hidden", view !== "customer");
+  $("adminView").classList.toggle("hidden", view !== "admin");
+}
+$("adminBtn").onclick = () => show("admin");
+$("homeBtn").onclick = () => show("customer");
+$("backBtn").onclick = () => show("customer");
+
+function message(text, error=false) {
+  const box=$("confirmation"); box.classList.remove("hidden"); box.textContent="";
+  const p=document.createElement("p"); p.className="notice"; p.textContent=text;
+  p.style.color=error?"#d98d83":"#9dbb8c"; box.append(p);
+}
+
+$("bookingForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!db) return message("Website setup is incomplete. Please contact the restaurant.", true);
+  const phone=$("phone").value.replace(/[^\d+]/g,"");
+  if (phone.replace(/\D/g,"").length < 10) return message("Enter a valid mobile number.", true);
+  const date=$("date").value;
+  if (!date || date < new Date().toLocaleDateString("en-CA")) return message("Choose today or a future date.", true);
+  const button=$("bookingForm").querySelector('[type="submit']");
+  button.disabled=true; button.textContent="Submitting...";
+  try {
+    const booking={
+      name:$("name").value.trim(), phone,
+      booking_date:date, booking_time:$("time").value,
+      guests:$("guests").value, special_request:$("requests").value.trim(),
+      status:"Pending"
+    };
+    const {data,error}=await db.from(TABLE).insert(booking).select("id").single();
+    if(error) throw error;
+    $("bookingForm").reset();
+    $("date").min=new Date().toLocaleDateString("en-CA");
+    message("Booking request received. Reference: "+data.id+". The restaurant will contact you to confirm.");
+  } catch(err) {
+    console.error(err);
+    message("Online booking could not be saved. Please try again or call the restaurant.", true);
+  } finally { button.disabled=false; button.textContent="Request a Reservation →"; }
+});
+
+async function checkAdmin() {
+  const {data:{user},error}=await db.auth.getUser();
+  if(error || !user) throw new Error("Please sign in again.");
+  const {data,error:adminError}=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+  if(adminError) throw adminError;
+  if(!data) throw new Error("This account is not an authorized CREEKVIEW admin.");
+  adminUser=user;
+}
+$("loginBtn").onclick=async()=>{
+  if(!db) return alert("Add the Supabase public key in this HTML file first.");
+  const email=$("adminEmail").value.trim(),password=$("adminPassword").value;
+  if(!email||!password) return alert("Enter admin email and password.");
+  try {
+    const {data,error}=await db.auth.signInWithPassword({email,password});
+    if(error) throw error;
+    await checkAdmin();
+    $("loginBox").classList.add("hidden"); $("dashboard").classList.remove("hidden");
+    await loadBookings();
+  } catch(err) {
+    await db.auth.signOut();
+    alert(err.message||"Admin login failed.");
+  }
+};
+async function loadBookings() {
+  await checkAdmin();
+  const {data,error}=await db.from(TABLE).select("*").order("created_at",{ascending:false});
+  if(error) throw error;
+  const rows=data||[];
+  $("totalCount").textContent=rows.length;
+  $("pendingCount").textContent=rows.filter(x=>x.status==="Pending").length;
+  $("confirmedCount").textContent=rows.filter(x=>x.status==="Confirmed").length;
+  $("bookingRows").replaceChildren();
+  $("noBookings").classList.toggle("hidden",rows.length>0);
+  rows.forEach(x=>{
+    const tr=document.createElement("tr");
+    const cell=(v)=>{const td=document.createElement("td");td.textContent=v??"";return td;};
+    const guest=cell(x.name+(x.special_request?" — "+x.special_request:""));
+    tr.append(guest,cell(x.booking_date+" • "+x.booking_time),cell(x.guests),cell(x.phone),cell(x.status));
+    const actions=cell(""); actions.className="actions";
+    ["Confirmed","Rejected"].forEach(status=>{
+      const b=document.createElement("button");b.className="btn tiny";b.textContent=status;
+      b.onclick=()=>changeStatus(x.id,status);actions.append(b);
+    });
+    tr.append(actions);$("bookingRows").append(tr);
+  });
+}
+async function changeStatus(id,status) {
+  try { await checkAdmin(); const {error}=await db.from(TABLE).update({status}).eq("id",id); if(error)throw error; await loadBookings(); }
+  catch(err){alert(err.message||"Update failed.");}
+}
+$("logoutBtn").onclick=async()=>{
+  if(db) await db.auth.signOut();
+  adminUser=null;$("dashboard").classList.add("hidden");$("loginBox").classList.remove("hidden");$("adminPassword").value="";
+};
+$("exportBtn").onclick=async()=>{
+  try{
+    await checkAdmin();
+    const {data,error}=await db.from(TABLE).select("*").order("created_at",{ascending:false});
+    if(error)throw error;if(!data.length)return alert("No bookings to export.");
+    const cols=["id","name","phone","booking_date","booking_time","guests","special_request","status","created_at"];
+    const csv=[cols.join(","),...data.map(r=>cols.map(k=>'"'+String(r[k]??"").replace(/"/g,'""')+'"').join(","))].join("\n");
+    const url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+    const a=document.createElement("a");a.href=url;a.download="creekview-bookings.csv";a.click();URL.revokeObjectURL(url);
+  }catch(err){alert(err.message||"Export failed.");}
+};
+// Settings/events in the original starter page remain browser-only; booking records are online.
+$("customTabBtn").onclick=()=>alert("Website settings and event editing are not connected to Supabase in this version.");
+$("saveBrandBtn").onclick=()=>alert("Settings are not connected to Supabase yet.");
+$("saveEventBtn").onclick=()=>alert("Events are not connected to Supabase yet.");
+$("savePasswordBtn").onclick=()=>alert("Change admin password in Supabase Authentication.");
+</script>
+</body></html>
