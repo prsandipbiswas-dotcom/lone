@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11110f">
+<meta name="description" content="BOOMBY DOOR restaurant table reservations">
+<link rel="manifest" href="manifest.webmanifest">
+<title>BOOMBY DOOR | Table Reservations</title>
+<style>
+:root{--bg:#10110f;--panel:#191a17;--panel2:#20211d;--gold:#d7b56d;--gold2:#f0d79b;--text:#f5f1e8;--muted:#aaa69b;--line:#37372f;--green:#9dbb8c;--red:#d98d83}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#29251b 0,#10110f 48%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1080px;margin:auto;padding:20px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 24px}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border:1px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:22px}.brand b{display:block;letter-spacing:2px;font-family:Georgia,serif;font-size:18px}.brand small{color:var(--gold);letter-spacing:2px;font-size:10px}.nav{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:12px}.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17150f;border:0;font-weight:750}.btn.ghost{background:transparent}.btn:focus,input:focus,select:focus{outline:2px solid var(--gold);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding:30px 0 26px}.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:11px;font-weight:700}.hero h1{font:clamp(38px,7vw,66px)/1.02 Georgia,serif;margin:12px 0}.hero h1 em{color:var(--gold2);font-weight:400}.hero p{color:var(--muted);max-width:490px}.hero-art{min-height:250px;border-radius:22px;border:1px solid #625237;background:linear-gradient(145deg,#4a3922aa,#171814cc),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1100&q=80') center/cover;display:flex;align-items:end;padding:20px}.hero-art span{background:#11110fce;border:1px solid #79633d;border-radius:12px;padding:9px 13px;color:var(--gold2);font:italic 17px Georgia}
+.grid{display:grid;grid-template-columns:1fr .8fr;gap:18px}.card{background:linear-gradient(145deg,#1c1d19,#151612);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 16px 40px #0003}.card h2{font:26px Georgia,serif;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{color:#d6d0c2;font-size:12px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:#10110f;color:var(--text);padding:12px}.field textarea{min-height:76px;resize:vertical}.wide{width:100%;margin-top:16px;padding:14px}.info{display:grid;gap:12px}.infoitem{display:flex;gap:12px;align-items:flex-start;padding:13px;border:1px solid var(--line);border-radius:14px;background:#ffffff04}.ico{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#d7b56d18;color:var(--gold);flex:none}.infoitem b{display:block;font-size:13px}.infoitem small{color:var(--muted)}.notice{font-size:12px;color:var(--muted);margin-top:12px}.status{padding:3px 9px;border-radius:20px;font-size:11px;background:#d7b56d20;color:var(--gold2);display:inline-block}.hidden{display:none!important}.adminhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stat{padding:14px;border:1px solid var(--line);border-radius:14px;background:#ffffff05}.stat strong{font:28px Georgia;color:var(--gold2);display:block}.stat small{color:var(--muted)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--gold);font-weight:600}.actions{display:flex;gap:6px}.tiny{padding:6px 9px;font-size:11px;border-radius:8px}.empty{text-align:center;color:var(--muted);padding:26px}.eventsection{margin:0 0 22px}.eventsection h2{font:25px Georgia;margin:0 0 12px;color:var(--gold2)}.eventlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.eventcard{display:grid;grid-template-columns:120px 1fr;gap:12px;border:1px solid #725c35;border-radius:16px;overflow:hidden;background:#201c14;min-width:0}.eventcard img{width:100%;height:130px;object-fit:cover}.eventcopy{padding:12px 12px 12px 0;min-width:0}.eventcopy b{display:block;color:var(--gold2);font:20px Georgia}.eventcopy p{margin:5px 0;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.eventcopy small{color:var(--gold)}.brand .mark img{width:100%;height:100%;object-fit:cover;border-radius:13px}.customgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.preview{width:72px;height:72px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:none}.eventadminrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:8px}.settingsdivider{border:0;border-top:1px solid var(--line);margin:20px 0}.settingshint{font-size:12px;color:var(--muted);line-height:1.5;margin:7px 0 0}.field input,.field textarea{transition:border-color .2s,box-shadow .2s}.field input:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c6a15a22;outline:none}.infoitem a{overflow-wrap:anywhere}.eventadminrow small{display:block;color:var(--muted)}.footer{border-top:1px solid var(--line);margin-top:28px;padding-top:18px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.eventlist{grid-template-columns:1fr}.eventcard{grid-template-columns:100px 1fr}.eventcard img{height:120px}.customgrid{grid-template-columns:1fr}.hero{grid-template-columns:1fr;padding-top:10px}.hero-art{min-height:190px}.grid{grid-template-columns:1fr}.shell{padding:14px 13px 35px}.card{padding:18px}.top{align-items:flex-start}.brand b{font-size:15px}.nav .btn{padding:8px 10px;font-size:12px}}
+@media(max-width:420px){.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:10px}.stat strong{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="mark" id="brandMark">B</div><div><b id="restaurantName">BOOMBY DOOR</b><small id="restaurantTagline">DINING • MOMENTS • MEMORIES</small></div></div>
+ <nav class="nav"><button class="btn ghost" id="homeBtn">Reserve a Table</button><button class="btn" id="adminBtn">Admin</button></nav>
+</header>
+<main id="customerView">
+ <section id="eventsSection" class="eventsection hidden"><h2>Upcoming Events</h2><div id="customerEvents" class="eventlist"></div></section>
+ <section class="hero">
+  <div><div class="eyebrow" id="heroEyebrow">A table is waiting</div><h1 id="heroHeading">Make it a <em>beautiful</em><br> dining moment.</h1><p id="heroDescription">Reserve your table at BOOMBY DOOR. Choose your date, time and party size in just a few steps.</p><span class="status">Reservations open</span></div>
+  <div class="hero-art" id="heroArt"><span>Good food. Great company.</span></div>
+ </section>
+ <section class="grid">
+  <div class="card">
+   <h2>Book your table</h2><p class="sub">Share a few details and send your reservation request.</p>
+   <form id="bookingForm">
+    <div class="formgrid">
+     <div class="field"><label for="name">Full name *</label><input id="name" required maxlength="70" placeholder="Your name"></div>
+     <div class="field"><label for="phone">Mobile number *</label><input id="phone" required inputmode="tel" maxlength="15" placeholder="10-digit number"></div>
+     <div class="field"><label for="date">Booking date *</label><input id="date" type="date" required></div>
+     <div class="field"><label for="time">Preferred time *</label><select id="time" required><option value="">Choose time</option><option>11:00 AM</option><option>11:30 AM</option><option>12:00 PM</option><option>12:30 PM</option><option>01:00 PM</option><option>01:30 PM</option><option>02:00 PM</option><option>02:30 PM</option><option>03:00 PM</option><option>05:00 PM</option><option>05:30 PM</option><option>06:00 PM</option><option>06:30 PM</option><option>07:00 PM</option><option>07:30 PM</option><option>08:00 PM</option><option>08:30 PM</option><option>09:00 PM</option><option>09:30 PM</option><option>10:00 PM</option></select></div>
+     <div class="field"><label for="guests">Number of guests *</label><select id="guests" required><option value="">Select guests</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>More than 10</option></select></div>
+     <div class="field full"><label for="requests">Special request (optional)</label><textarea id="requests" maxlength="300" placeholder="Celebration, seating preference, or other note"></textarea></div>
+    </div>
+    <button class="btn gold wide" type="submit">Request a Reservation →</button>
+    <p class="notice">Your request is saved in this browser demo. The restaurant must confirm your booking separately.</p>
+   </form>
+   <div id="confirmation" class="hidden" aria-live="polite"></div>
+  </div>
+  <aside class="card">
+   <h2>Visit us</h2><p class="sub">We look forward to welcoming you.</p>
+   <div class="info">
+    <div class="infoitem"><div class="ico">⌖</div><div><b>Our location</b><small id="contactAddress">1st Floor, Aligh Chamber, Behind Hanuman Temple, Majiwada, Near Golden Park Naka, Thane West, Thane, Maharashtra 400601, India</small></div></div>
+    <div class="infoitem"><div class="ico">☎</div><div><b>Call / Contact</b><small><a id="contactPhoneLink" href="tel:9609751696" style="color:inherit;text-decoration:none"><span id="contactPhone">9609751696</span></a></small></div></div>
+    <div class="infoitem"><div class="ico">◷</div><div><b>Reservation hours</b><small>Choose an available time in the booking form. Final confirmation is subject to the restaurant.</small></div></div>
+   </div>
+   <a id="directionsBtn" class="btn gold wide" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=BOOMBY%20DOOR%2C%201st%20Floor%2C%20Aligh%20Chamber%2C%20Majiwada%2C%20Thane%20West%2C%20Thane%2C%20Maharashtra%20400601">Get Directions ↗</a>
+   <a id="whatsappBtn" class="btn wide" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/919609751696?text=Hello%20BOOMBY%20DOOR%2C%20I%20have%20a%20table%20reservation%20query." target="_blank" rel="noopener">Chat on WhatsApp</a>
+  </aside>
+ </section>
+</main>
+<section id="adminView" class="hidden">
+ <div class="card">
+  <div class="adminhead"><div><div class="eyebrow">Restaurant management</div><h2>Admin dashboard</h2><p class="sub">Manage reservation requests saved on this device.</p></div><button class="btn ghost" id="backBtn">← Customer view</button></div>
+  <div id="loginBox"><div class="field" style="max-width:320px"><label for="pin">Admin PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="Enter demo PIN"></div><button class="btn gold" id="loginBtn" style="margin-top:12px">Unlock dashboard</button><p class="notice">Demo PIN: 2468. Change this before any real-world use.</p></div>
+  <div id="dashboard" class="hidden">
+   <div class="adminhead" style="margin:10px 0 14px"><h2 style="font-size:21px">Manage your restaurant</h2><button class="btn tiny" id="customTabBtn">Website & Events Settings</button></div>
+   <section id="customPanel" class="card hidden" style="padding:18px;margin-bottom:18px">
+    <h2 style="font-size:22px">Website settings</h2><p class="sub">Change the restaurant identity and manage customer-facing event announcements.</p>
+    <div class="customgrid">
+     <div class="field"><label for="restaurantNameInput">Restaurant name</label><input id="restaurantNameInput" maxlength="60" placeholder="BOOMBY DOOR"></div>
+     <div class="field"><label for="taglineInput">Tagline</label><input id="taglineInput" maxlength="90" placeholder="DINING • MOMENTS • MEMORIES"></div>
+     <div class="field"><label for="logoUpload">Restaurant logo / icon</label><input id="logoUpload" type="file" accept="image/*"><img id="logoPreview" class="preview" alt="Logo preview"></div>
+     <div class="field"><label for="bgUpload">Homepage background image</label><input id="bgUpload" type="file" accept="image/*"><img id="bgPreview" class="preview" alt="Background preview"></div>
+     <div class="field"><label for="heroEyebrowInput">Homepage small heading</label><input id="heroEyebrowInput" maxlength="60" placeholder="A table is waiting"></div>
+     <div class="field"><label for="heroHeadingInput">Homepage main heading</label><input id="heroHeadingInput" maxlength="100" placeholder="Make it a beautiful dining moment"></div>
+     <div class="field full"><label for="heroDescriptionInput">Homepage description</label><textarea id="heroDescriptionInput" maxlength="250" placeholder="Short description for customers"></textarea></div>
+    </div>
+    <h3 style="font:20px Georgia;color:var(--gold2);margin:22px 0 10px">Contact & Location</h3>
+    <div class="customgrid">
+     <div class="field"><label for="contactPhoneInput">Restaurant contact / call number</label><input id="contactPhoneInput" type="tel" maxlength="24" placeholder="+91 9609751696"></div>
+     <div class="field"><label for="whatsappInput">WhatsApp number (with country code)</label><input id="whatsappInput" type="tel" maxlength="24" placeholder="+91 9609751696"></div>
+     <div class="field full"><label for="addressInput">Full restaurant address</label><textarea id="addressInput" maxlength="300" placeholder="Enter complete restaurant address"></textarea></div>
+    </div>
+    <div class="actions" style="margin-top:14px"><button class="btn gold" id="saveBrandBtn">Save website settings</button></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+    <h2 style="font-size:22px">Add a new event</h2><p class="sub">For example: singer night, New Year celebration, live music or festival.</p>
+    <div class="customgrid">
+     <div class="field"><label for="eventName">Event title *</label><input id="eventName" maxlength="70" placeholder="Live Singer Night / New Year Party"></div>
+     <div class="field"><label for="singerName">Singer / performer name (optional)</label><input id="singerName" maxlength="70" placeholder="Singer name"></div>
+     <div class="field"><label for="eventDateInput">Event date *</label><input id="eventDateInput" type="date"></div>
+     <div class="field"><label for="eventTimeInput">Event time</label><input id="eventTimeInput" type="time"></div>
+     <div class="field full"><label for="eventDescription">Event details</label><textarea id="eventDescription" maxlength="300" placeholder="Tell customers what is happening"></textarea></div>
+     <div class="field"><label for="eventUpload">Event photo / poster</label><input id="eventUpload" type="file" accept="image/*"><img id="eventPreview" class="preview" alt="Event preview"></div>
+    </div>
+    <div class="actions" style="margin-top:14px;flex-wrap:wrap"><button class="btn gold" id="saveEventBtn">Add event</button><button class="btn" id="cancelEditBtn">Clear form</button></div>
+    <p class="notice">You can add many events, edit them or remove them. Upcoming events appear on the customer homepage. Image uploads are limited to 1.8 MB each.</p>
+    <h2 style="font-size:20px;margin-top:20px">Manage saved events</h2><div id="adminEventsList"></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+    <h2 style="font-size:20px">Admin password</h2><div class="field" style="max-width:360px"><label for="newPin">Change admin password / PIN</label><input id="newPin" type="password" minlength="4" maxlength="32" placeholder="New password (4+ characters)"></div>
+    <div class="actions" style="margin-top:12px"><button class="btn" id="savePasswordBtn">Update password</button></div>
+    <p class="notice">Settings and events are saved in this browser on this device. For updates across different phones, a secure server and shared database are required.</p>
+   </section>
+   <div class="stats"><div class="stat"><strong id="totalCount">0</strong><small>Total requests</small></div><div class="stat"><strong id="pendingCount">0</strong><small>Pending</small></div><div class="stat"><strong id="confirmedCount">0</strong><small>Confirmed</small></div></div>
+   <div class="adminhead"><h2 style="font-size:21px">Reservations</h2><div class="actions"><button class="btn tiny" id="exportBtn">Export CSV</button><button class="btn tiny" id="logoutBtn">Lock</button></div></div>
+   <div class="tablewrap"><table><thead><tr><th>Guest</th><th>Date & time</th><th>Guests</th><th>Contact</th><th>Status</th><th>Actions</th></tr></thead><tbody id="bookingRows"></tbody></table></div>
+   <div id="noBookings" class="empty">No reservations yet. New customer requests will appear here on this device.</div>
+   <p class="notice">Important: this is a front-end starter/demo. Reservations are stored only in this browser and are not sent to restaurant staff or shared across devices. Connect a secure database and server before accepting real bookings.</p>
+  </div>
+ </div>
+</section>
+<footer class="footer"><span>© <span id="year"></span> <span id="footerRestaurantName">BOOMBY DOOR</span></span><span>Premium table reservations</span></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id), KEY='boombyDoorReservationsV1';
+const today=new Date(); $('date').min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10); $('year').textContent=today.getFullYear();
+function getBookings(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+function saveBookings(x){localStorage.setItem(KEY,JSON.stringify(x))}
+function show(view){$('customerView').classList.toggle('hidden',view!=='customer');$('adminView').classList.toggle('hidden',view!=='admin')}
+$('adminBtn').onclick=()=>show('admin');$('homeBtn').onclick=()=>show('customer');$('backBtn').onclick=()=>show('customer');
+$('bookingForm').addEventListener('submit',e=>{
+ e.preventDefault();const phone=$('phone').value.replace(/[^\d+]/g,'');
+ if(phone.replace(/\D/g,'').length<10){alert('Please enter a valid mobile number.');return}
+ const item={id:'BD'+Date.now().toString().slice(-8),name:$('name').value.trim(),phone,date:$('date').value,time:$('time').value,guests:$('guests').value,requests:$('requests').value.trim(),status:'Pending',created:new Date().toISOString()};
+ const all=getBookings();all.unshift(item);saveBookings(all);
+ $('bookingForm').reset();$('date').min=new Date().toISOString().slice(0,10);
+ $('confirmation').classList.remove('hidden');$('confirmation').innerHTML='<div class="infoitem" style="margin-top:16px"><div class="ico">✓</div><div><b>Request saved — '+item.id+'</b><small>Your request is recorded in this browser demo. Please contact the restaurant to confirm availability.</small></div></div>';
+});
+$('loginBtn').onclick=()=>{if($('pin').value==='2468'){$('loginBox').classList.add('hidden');$('dashboard').classList.remove('hidden');render()}else alert('Incorrect demo PIN.')};
+$('logoutBtn').onclick=()=>{$('dashboard').classList.add('hidden');$('loginBox').classList.remove('hidden');$('pin').value=''};
+function render(){const a=getBookings();$('totalCount').textContent=a.length;$('pendingCount').textContent=a.filter(x=>x.status==='Pending').length;$('confirmedCount').textContent=a.filter(x=>x.status==='Confirmed').length;$('noBookings').classList.toggle('hidden',a.length>0);$('bookingRows').innerHTML=a.map(x=>`<tr><td><b>${esc(x.name)}</b><br><small>${esc(x.id)}</small>${x.requests?'<br><small>'+esc(x.requests)+'</small>':''}</td><td>${esc(x.date)}<br>${esc(x.time)}</td><td>${esc(x.guests)}</td><td>${esc(x.phone)}</td><td><span class="status">${esc(x.status)}</span></td><td><div class="actions"><button class="btn tiny" data-id="${esc(x.id)}" data-status="Confirmed">Confirm</button><button class="btn tiny" data-id="${esc(x.id)}" data-status="Rejected">Reject</button></div></td></tr>`).join('');$('bookingRows').querySelectorAll('button').forEach(b=>b.onclick=()=>{const z=getBookings();const k=z.findIndex(v=>v.id===b.dataset.id);if(k>=0){z[k].status=b.dataset.status;saveBookings(z);render()}})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('exportBtn').onclick=()=>{const a=getBookings();if(!a.length){alert('No bookings to export.');return}const cols=['id','name','phone','date','time','guests','requests','status','created'];const csv=[cols.join(','),...a.map(r=>cols.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');const blob=new Blob([csv],{type:'text/csv'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='boomby-door-bookings.csv';link.click();URL.revokeObjectURL(url)};
+
+const CUSTOM_KEY='boombyDoorCustomizationV2', PASS_KEY='boombyDoorAdminPassV1', EVENTS_KEY='boombyDoorEventsV1';
+let editingEventId=null;
+function readCustom(){try{return JSON.parse(localStorage.getItem(CUSTOM_KEY)||'{}')}catch{return {}}}
+function getEvents(){try{return JSON.parse(localStorage.getItem(EVENTS_KEY)||'[]')}catch{return []}}
+function saveEvents(items){localStorage.setItem(EVENTS_KEY,JSON.stringify(items))}
+function applyCustom(){
+ const c=readCustom();
+ $('restaurantName').textContent=c.restaurantName||'BOOMBY DOOR';
+ $('restaurantTagline').textContent=c.tagline||'DINING • MOMENTS • MEMORIES'; $('footerRestaurantName').textContent=c.restaurantName||'BOOMBY DOOR';
+ document.title=(c.restaurantName||'BOOMBY DOOR')+' | Table Reservations';
+ $('heroEyebrow').textContent=c.heroEyebrow||'A table is waiting';
+ $('heroHeading').textContent=c.heroHeading||'Make it a beautiful dining moment.';
+ $('heroDescription').textContent=c.heroDescription||('Reserve your table at '+(c.restaurantName||'BOOMBY DOOR')+'. Choose your date, time and party size in just a few steps.');
+ const address=c.address||'1st Floor, Aligh Chamber, Behind Hanuman Temple, Majiwada, Near Golden Park Naka, Thane West, Thane, Maharashtra 400601, India';
+ const phone=c.contactPhone||'9609751696';
+ const wa=c.whatsapp||'919609751696';
+ $('contactAddress').textContent=address;
+ $('contactPhone').textContent=phone;
+ $('contactPhoneLink').href='tel:'+phone.replace(/[^+0-9]/g,'');
+ const waDigits=wa.replace(/\D/g,'');
+ const mapsQuery=(c.restaurantName||'BOOMBY DOOR')+', '+address;
+ $('directionsBtn').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapsQuery);
+ $('whatsappBtn').href='https://wa.me/'+waDigits+'?text='+encodeURIComponent('Hello '+(c.restaurantName||'BOOMBY DOOR')+', I have a table reservation query.');
+ const mark=$('brandMark');
+ if(c.logo){mark.innerHTML='';const img=document.createElement('img');img.src=c.logo;img.alt='Restaurant logo';mark.appendChild(img)}else{mark.textContent=(c.restaurantName||'B').trim().charAt(0).toUpperCase()}
+ if(c.background){$('heroArt').style.backgroundImage='linear-gradient(145deg,#4a3922aa,#171814cc),url("'+c.background+'")'}
+ renderCustomerEvents();
+}
+function fileAsData(file){return new Promise((resolve,reject)=>{if(!file){resolve('');return}if(file.size>1800000){reject(new Error('Please choose an image smaller than 1.8 MB.'));return}const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('Could not read image'));r.readAsDataURL(file)})}
+function previewFile(input,preview){input.addEventListener('change',async()=>{const f=input.files[0];if(!f)return;try{preview.src=await fileAsData(f);preview.style.display='block'}catch(e){alert(e.message);input.value=''}})}
+function eventDateLabel(e){if(!e.date)return '';const d=new Date(e.date+'T00:00:00');return d.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})+(e.time?' • '+e.time:'')}
+function renderCustomerEvents(){
+ const all=getEvents().filter(e=>!e.date||e.date>=new Date().toISOString().slice(0,10)).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+ const section=$('eventsSection'),list=$('customerEvents');
+ list.innerHTML='';
+ if(!all.length){section.classList.add('hidden');return}
+ section.classList.remove('hidden');
+ all.forEach(e=>{
+  const card=document.createElement('article');card.className='eventcard';
+  if(e.image){const img=document.createElement('img');img.src=e.image;img.alt=e.title+' poster';card.appendChild(img)}
+  else {const blank=document.createElement('div');blank.style.cssText='min-height:120px;background:linear-gradient(135deg,#3b2c18,#171814);display:grid;place-items:center;color:#d7b56d;font:32px Georgia';blank.textContent='★';card.appendChild(blank)}
+  const copy=document.createElement('div');copy.className='eventcopy';
+  const title=document.createElement('b');title.textContent=e.title;copy.appendChild(title);
+  if(e.singer){const singer=document.createElement('p');singer.textContent='Featuring: '+e.singer;copy.appendChild(singer)}
+  if(e.description){const desc=document.createElement('p');desc.textContent=e.description;copy.appendChild(desc)}
+  const date=document.createElement('small');date.textContent=eventDateLabel(e);copy.appendChild(date);
+  card.appendChild(copy);list.appendChild(card);
+ });
+}
+function resetEventForm(){
+ editingEventId=null;$('eventName').value='';$('singerName').value='';$('eventDateInput').value='';$('eventTimeInput').value='';$('eventDescription').value='';$('eventUpload').value='';$('eventPreview').style.display='none';$('saveEventBtn').textContent='Add event';
+}
+function renderAdminEvents(){
+ const host=$('adminEventsList'),all=getEvents().sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+ host.innerHTML='';
+ if(!all.length){host.innerHTML='<p class="notice">No events added yet.</p>';return}
+ all.forEach(e=>{
+  const row=document.createElement('div');row.className='eventadminrow';
+  const info=document.createElement('div');const b=document.createElement('b');b.textContent=e.title;const small=document.createElement('small');small.textContent=[e.singer?'Featuring '+e.singer:'',eventDateLabel(e)].filter(Boolean).join(' • ');info.append(b,small);
+  const actions=document.createElement('div');actions.className='actions';
+  const edit=document.createElement('button');edit.className='btn tiny';edit.textContent='Edit';edit.onclick=()=>editEvent(e.id);
+  const del=document.createElement('button');del.className='btn tiny';del.textContent='Delete';del.onclick=()=>{if(confirm('Delete this event?')){saveEvents(getEvents().filter(x=>x.id!==e.id));renderAdminEvents();renderCustomerEvents()}};
+  actions.append(edit,del);row.append(info,actions);host.appendChild(row);
+ });
+}
+function editEvent(id){
+ const e=getEvents().find(x=>x.id===id);if(!e)return;
+ editingEventId=id;$('eventName').value=e.title||'';$('singerName').value=e.singer||'';$('eventDateInput').value=e.date||'';$('eventTimeInput').value=e.time||'';$('eventDescription').value=e.description||'';
+ if(e.image){$('eventPreview').src=e.image;$('eventPreview').style.display='block'}else{$('eventPreview').style.display='none'}
+ $('saveEventBtn').textContent='Save event changes';$('eventName').scrollIntoView({behavior:'smooth',block:'center'});
+}
+previewFile($('logoUpload'),$('logoPreview'));previewFile($('bgUpload'),$('bgPreview'));previewFile($('eventUpload'),$('eventPreview'));
+$('customTabBtn').onclick=()=>{
+ $('customPanel').classList.toggle('hidden');
+ if(!$('customPanel').classList.contains('hidden')){
+  const c=readCustom();$('restaurantNameInput').value=c.restaurantName||'BOOMBY DOOR';$('taglineInput').value=c.tagline||'DINING • MOMENTS • MEMORIES';$('heroEyebrowInput').value=c.heroEyebrow||'A table is waiting';$('heroHeadingInput').value=c.heroHeading||'Make it a beautiful dining moment.';$('heroDescriptionInput').value=c.heroDescription||'';
+  $('contactPhoneInput').value=c.contactPhone||'9609751696';$('whatsappInput').value=c.whatsapp||'+91 9609751696';$('addressInput').value=c.address||'1st Floor, Aligh Chamber, Behind Hanuman Temple, Majiwada, Near Golden Park Naka, Thane West, Thane, Maharashtra 400601, India';
+  renderAdminEvents();
+ }
+};
+$('saveBrandBtn').onclick=async()=>{
+ try{
+  const c=readCustom();c.restaurantName=$('restaurantNameInput').value.trim()||'BOOMBY DOOR';c.tagline=$('taglineInput').value.trim();c.heroEyebrow=$('heroEyebrowInput').value.trim();c.heroHeading=$('heroHeadingInput').value.trim();c.heroDescription=$('heroDescriptionInput').value.trim();
+  c.contactPhone=$('contactPhoneInput').value.trim();c.whatsapp=$('whatsappInput').value.trim();c.address=$('addressInput').value.trim();
+  if(!c.contactPhone||!c.whatsapp||!c.address){alert('Please enter the contact number, WhatsApp number and full address.');return}
+  if($('logoUpload').files[0])c.logo=await fileAsData($('logoUpload').files[0]);
+  if($('bgUpload').files[0])c.background=await fileAsData($('bgUpload').files[0]);
+  localStorage.setItem(CUSTOM_KEY,JSON.stringify(c));applyCustom();alert('Website settings saved on this device.');
+ }catch(e){alert(e.message||'Could not save. Try a smaller image.')}
+};
+$('saveEventBtn').onclick=async()=>{
+ const title=$('eventName').value.trim(),date=$('eventDateInput').value;
+ if(!title||!date){alert('Please enter the event title and date.');return}
+ try{
+  const all=getEvents(),old=all.find(e=>e.id===editingEventId),image=$('eventUpload').files[0]?await fileAsData($('eventUpload').files[0]):(old?.image||'');
+  const item={id:editingEventId||('EV'+Date.now()),title,singer:$('singerName').value.trim(),date,time:$('eventTimeInput').value,description:$('eventDescription').value.trim(),image};
+  if(editingEventId){const i=all.findIndex(e=>e.id===editingEventId);if(i>=0)all[i]=item}else all.push(item);
+  saveEvents(all);resetEventForm();renderAdminEvents();renderCustomerEvents();alert('Event saved. It will appear on the customer homepage.');
+ }catch(e){alert(e.message||'Could not save event. Try a smaller image.')}
+};
+$('cancelEditBtn').onclick=resetEventForm;
+$('savePasswordBtn').onclick=()=>{
+ const np=$('newPin').value;if(np.length<4){alert('Password must be at least 4 characters.');return}
+ localStorage.setItem(PASS_KEY,np);$('newPin').value='';alert('Admin password updated on this device.');
+};
+$('loginBtn').onclick=()=>{const saved=localStorage.getItem(PASS_KEY)||'2468';if($('pin').value===saved){$('loginBox').classList.add('hidden');$('dashboard').classList.remove('hidden');render();renderAdminEvents()}else alert('Incorrect admin password.')};
+applyCustom();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
