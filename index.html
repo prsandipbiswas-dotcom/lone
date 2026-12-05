@@ -42,7 +42,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width
      <div class="field full"><label for="requests">Special request (optional)</label><textarea id="requests" maxlength="300" placeholder="Celebration, seating preference, or other note"></textarea></div>
     </div>
     <button class="btn gold wide" type="submit">Request a Reservation →</button>
-    <p class="notice">Your request is saved in this browser demo. The restaurant must confirm your booking separately.</p>
+    <p class="notice">Your request will be sent to the restaurant. The restaurant must confirm your booking separately.</p>
    </form>
    <div id="confirmation" class="hidden" aria-live="polite"></div>
   </div>
@@ -60,8 +60,8 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width
 </main>
 <section id="adminView" class="hidden">
  <div class="card">
-  <div class="adminhead"><div><div class="eyebrow">Restaurant management</div><h2>Admin dashboard</h2><p class="sub">Manage reservation requests saved on this device.</p></div><button class="btn ghost" id="backBtn">← Customer view</button></div>
-  <div id="loginBox"><div class="field" style="max-width:320px"><label for="pin">Admin PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="Enter demo PIN"></div><button class="btn gold" id="loginBtn" style="margin-top:12px">Unlock dashboard</button><p class="notice">Demo PIN: 2468. Change this before any real-world use.</p></div>
+  <div class="adminhead"><div><div class="eyebrow">Restaurant management</div><h2>Admin dashboard</h2><p class="sub">Manage reservation requests stored in the shared Supabase database.</p></div><button class="btn ghost" id="backBtn">← Customer view</button></div>
+  <div id="loginBox"><div class="field" style="max-width:360px"><label for="adminEmail">Admin email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email"></div><div class="field" style="max-width:360px;margin-top:10px"><label for="pin">Admin password</label><input id="pin" type="password" autocomplete="current-password" placeholder="Admin password"></div><button class="btn gold" id="loginBtn" style="margin-top:12px">Sign in securely</button><p class="notice">Use the admin email and password created in Supabase Authentication. There is no demo PIN.</p></div>
   <div id="dashboard" class="hidden">
    <div class="adminhead" style="margin:10px 0 14px"><h2 style="font-size:21px">Manage your restaurant</h2><button class="btn tiny" id="customTabBtn">Website & Events Settings</button></div>
    <section id="customPanel" class="card hidden" style="padding:18px;margin-bottom:18px">
@@ -96,40 +96,87 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width
     <p class="notice">You can add many events, edit them or remove them. Upcoming events appear on the customer homepage. Image uploads are limited to 1.8 MB each.</p>
     <h2 style="font-size:20px;margin-top:20px">Manage saved events</h2><div id="adminEventsList"></div>
     <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
-    <h2 style="font-size:20px">Admin password</h2><div class="field" style="max-width:360px"><label for="newPin">Change admin password / PIN</label><input id="newPin" type="password" minlength="4" maxlength="32" placeholder="New password (4+ characters)"></div>
-    <div class="actions" style="margin-top:12px"><button class="btn" id="savePasswordBtn">Update password</button></div>
-    <p class="notice">Settings and events are saved in this browser on this device. For updates across different phones, a secure server and shared database are required.</p>
+    <p class="notice">Website appearance and event settings are currently saved in this browser. Booking requests are shared through Supabase.</p>
    </section>
    <div class="stats"><div class="stat"><strong id="totalCount">0</strong><small>Total requests</small></div><div class="stat"><strong id="pendingCount">0</strong><small>Pending</small></div><div class="stat"><strong id="confirmedCount">0</strong><small>Confirmed</small></div></div>
    <div class="adminhead"><h2 style="font-size:21px">Reservations</h2><div class="actions"><button class="btn tiny" id="exportBtn">Export CSV</button><button class="btn tiny" id="logoutBtn">Lock</button></div></div>
    <div class="tablewrap"><table><thead><tr><th>Guest</th><th>Date & time</th><th>Guests</th><th>Contact</th><th>Status</th><th>Actions</th></tr></thead><tbody id="bookingRows"></tbody></table></div>
-   <div id="noBookings" class="empty">No reservations yet. New customer requests will appear here on this device.</div>
-   <p class="notice">Important: this is a front-end starter/demo. Reservations are stored only in this browser and are not sent to restaurant staff or shared across devices. Connect a secure database and server before accepting real bookings.</p>
+   <div id="noBookings" class="empty">No reservations yet. New customer requests will appear here.</div>
+   <p class="notice">Bookings are stored in Supabase. Keep your Supabase Row Level Security policies enabled.</p>
   </div>
  </div>
 </section>
 <footer class="footer"><span>© <span id="year"></span> <span id="footerRestaurantName">BOOMBY DOOR</span></span><span>Premium table reservations</span></footer>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+// Add your Supabase Project URL and publishable (anon) key below.
+const SUPABASE_URL = "https://qifvhqvwsfwhlciteqbg.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_klbeHt3RkaVOW56tZ7bS-Q_UCzCxDEr";
+const supabaseReady = !!(window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("PASTE_"));
+const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 const $=id=>document.getElementById(id), KEY='boombyDoorReservationsV1';
 const today=new Date(); $('date').min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10); $('year').textContent=today.getFullYear();
 function getBookings(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
 function saveBookings(x){localStorage.setItem(KEY,JSON.stringify(x))}
 function show(view){$('customerView').classList.toggle('hidden',view!=='customer');$('adminView').classList.toggle('hidden',view!=='admin')}
 $('adminBtn').onclick=()=>show('admin');$('homeBtn').onclick=()=>show('customer');$('backBtn').onclick=()=>show('customer');
-$('bookingForm').addEventListener('submit',e=>{
- e.preventDefault();const phone=$('phone').value.replace(/[^\d+]/g,'');
- if(phone.replace(/\D/g,'').length<10){alert('Please enter a valid mobile number.');return}
- const item={id:'BD'+Date.now().toString().slice(-8),name:$('name').value.trim(),phone,date:$('date').value,time:$('time').value,guests:$('guests').value,requests:$('requests').value.trim(),status:'Pending',created:new Date().toISOString()};
- const all=getBookings();all.unshift(item);saveBookings(all);
- $('bookingForm').reset();$('date').min=new Date().toISOString().slice(0,10);
- $('confirmation').classList.remove('hidden');$('confirmation').innerHTML='<div class="infoitem" style="margin-top:16px"><div class="ico">✓</div><div><b>Request saved — '+item.id+'</b><small>Your request is recorded in this browser demo. Please contact the restaurant to confirm availability.</small></div></div>';
+$('bookingForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!supabaseReady){alert('Website setup is not complete yet. Add your Supabase Project URL and publishable/anon key in the script settings.');return}
+ const phone=$('phone').value.replace(/[^\\d+]/g,'');
+ if(phone.replace(/\\D/g,'').length<10){alert('Please enter a valid mobile number.');return}
+ const item={name:$('name').value.trim(),phone,booking_date:$('date').value,booking_time:$('time').value,guests:$('guests').value,special_request:$('requests').value.trim()||null,status:'Pending'};
+ try{
+  const {data,error}=await db.from('bookings').insert(item).select('id').single();
+  if(error)throw error;
+  $('bookingForm').reset();
+  $('date').min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+  $('confirmation').classList.remove('hidden');
+  $('confirmation').innerHTML='<div class="infoitem" style="margin-top:16px"><div class="ico">✓</div><div><b>Reservation request received</b><small>Your request has been sent. Reference: '+esc(data.id)+'</small></div></div>';
+ }catch(err){console.error(err);alert('Could not send booking. Please check your connection and try again.')}
 });
-$('loginBtn').onclick=()=>{if($('pin').value==='2468'){$('loginBox').classList.add('hidden');$('dashboard').classList.remove('hidden');render()}else alert('Incorrect demo PIN.')};
-$('logoutBtn').onclick=()=>{$('dashboard').classList.add('hidden');$('loginBox').classList.remove('hidden');$('pin').value=''};
-function render(){const a=getBookings();$('totalCount').textContent=a.length;$('pendingCount').textContent=a.filter(x=>x.status==='Pending').length;$('confirmedCount').textContent=a.filter(x=>x.status==='Confirmed').length;$('noBookings').classList.toggle('hidden',a.length>0);$('bookingRows').innerHTML=a.map(x=>`<tr><td><b>${esc(x.name)}</b><br><small>${esc(x.id)}</small>${x.requests?'<br><small>'+esc(x.requests)+'</small>':''}</td><td>${esc(x.date)}<br>${esc(x.time)}</td><td>${esc(x.guests)}</td><td>${esc(x.phone)}</td><td><span class="status">${esc(x.status)}</span></td><td><div class="actions"><button class="btn tiny" data-id="${esc(x.id)}" data-status="Confirmed">Confirm</button><button class="btn tiny" data-id="${esc(x.id)}" data-status="Rejected">Reject</button></div></td></tr>`).join('');$('bookingRows').querySelectorAll('button').forEach(b=>b.onclick=()=>{const z=getBookings();const k=z.findIndex(v=>v.id===b.dataset.id);if(k>=0){z[k].status=b.dataset.status;saveBookings(z);render()}})}
+$('loginBtn').onclick=async()=>{
+ if(!supabaseReady){alert('Website setup is not complete. Add the Supabase Project URL and publishable/anon key first.');return}
+ const email=$('adminEmail').value.trim(),password=$('pin').value;
+ if(!email||!password){alert('Enter your admin email and password.');return}
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  const {data:admin,error:adminError}=await db.from('admin_users').select('user_id').eq('user_id',data.user.id).maybeSingle();
+  if(adminError)throw adminError;
+  if(!admin){await db.auth.signOut();throw new Error('This account is not listed as an administrator.')}
+  $('loginBox').classList.add('hidden');$('dashboard').classList.remove('hidden');
+  await render();renderAdminEvents();
+ }catch(err){console.error(err);alert(err.message||'Admin login failed.')}
+};
+$('logoutBtn').onclick=async()=>{
+ await db?.auth.signOut();
+ $('dashboard').classList.add('hidden');$('loginBox').classList.remove('hidden');$('pin').value='';
+};
+async function render(){
+ const {data:a,error}=await db.from('bookings').select('*').order('created_at',{ascending:false});
+ if(error){console.error(error);alert('Could not load bookings: '+error.message);return}
+ $('totalCount').textContent=a.length;
+ $('pendingCount').textContent=a.filter(x=>x.status==='Pending').length;
+ $('confirmedCount').textContent=a.filter(x=>x.status==='Confirmed').length;
+ $('noBookings').classList.toggle('hidden',a.length>0);
+ $('bookingRows').innerHTML=a.map(x=>`<tr><td><b>${esc(x.name)}</b><br><small>${esc(x.id)}</small>${x.special_request?'<br><small>'+esc(x.special_request)+'</small>':''}</td><td>${esc(x.booking_date)}<br>${esc(x.booking_time)}</td><td>${esc(x.guests)}</td><td>${esc(x.phone)}</td><td><span class="status">${esc(x.status)}</span></td><td><div class="actions"><button class="btn tiny" data-id="${esc(x.id)}" data-status="Confirmed">Confirm</button><button class="btn tiny" data-id="${esc(x.id)}" data-status="Rejected">Reject</button></div></td></tr>`).join('');
+ $('bookingRows').querySelectorAll('button').forEach(b=>b.onclick=async()=>{
+  const {error}=await db.from('bookings').update({status:b.dataset.status}).eq('id',b.dataset.id);
+  if(error){alert('Could not update booking: '+error.message);return}
+  await render();
+ });
+}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('exportBtn').onclick=()=>{const a=getBookings();if(!a.length){alert('No bookings to export.');return}const cols=['id','name','phone','date','time','guests','requests','status','created'];const csv=[cols.join(','),...a.map(r=>cols.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');const blob=new Blob([csv],{type:'text/csv'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='boomby-door-bookings.csv';link.click();URL.revokeObjectURL(url)};
+$('exportBtn').onclick=async()=>{
+ const {data:a,error}=await db.from('bookings').select('*').order('created_at',{ascending:false});
+ if(error){alert('Could not export bookings: '+error.message);return}
+ if(!a.length){alert('No bookings to export.');return}
+ const cols=['id','name','phone','booking_date','booking_time','guests','special_request','status','created_at'];
+ const csv=[cols.join(','),...a.map(r=>cols.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\\n');
+ const blob=new Blob([csv],{type:'text/csv'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='boomby-door-bookings.csv';link.click();URL.revokeObjectURL(url)
+};
 
 const CUSTOM_KEY='boombyDoorCustomizationV2', PASS_KEY='boombyDoorAdminPassV1', EVENTS_KEY='boombyDoorEventsV1';
 let editingEventId=null;
@@ -236,7 +283,6 @@ $('savePasswordBtn').onclick=()=>{
  const np=$('newPin').value;if(np.length<4){alert('Password must be at least 4 characters.');return}
  localStorage.setItem(PASS_KEY,np);$('newPin').value='';alert('Admin password updated on this device.');
 };
-$('loginBtn').onclick=()=>{const saved=localStorage.getItem(PASS_KEY)||'2468';if($('pin').value===saved){$('loginBox').classList.add('hidden');$('dashboard').classList.remove('hidden');render();renderAdminEvents()}else alert('Incorrect admin password.')};
 applyCustom();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
