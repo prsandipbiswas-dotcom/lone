@@ -112,7 +112,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width
 <script>
 // Add your Supabase Project URL and publishable (anon) key below.
 const SUPABASE_URL = "https://qifvhqvwsfwhlciteqbg.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_klbeHt3RkaVOW56tZ7bS-Q_UCzCxDEr";
+const SUPABASE_ANON_KEY = "sb_publishable_klbeHt3RkaVOW56tZ7bSrQ_UCzCxDE";
 const supabaseReady = !!(window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("PASTE_"));
 const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 const $=id=>document.getElementById(id), KEY='boombyDoorReservationsV1';
@@ -124,8 +124,11 @@ $('adminBtn').onclick=()=>show('admin');$('homeBtn').onclick=()=>show('customer'
 $('bookingForm').addEventListener('submit',async e=>{
  e.preventDefault();
  if(!supabaseReady){alert('Website setup is not complete yet. Add your Supabase Project URL and publishable/anon key in the script settings.');return}
- const phone=$('phone').value.replace(/[^\\d+]/g,'');
- if(phone.replace(/\\D/g,'').length<10){alert('Please enter a valid mobile number.');return}
+ const rawPhone=$('phone').value.trim();
+ const digits=rawPhone.replace(/\D/g,'');
+ const normalizedPhone=(digits.length===12 && digits.startsWith('91')) ? digits.slice(2) : digits;
+ if(!/^[6-9]\d{9}$/.test(normalizedPhone)){alert('Please enter a valid 10-digit Indian mobile number. You may include +91.');return}
+ const phone=normalizedPhone;
  const item={name:$('name').value.trim(),phone,booking_date:$('date').value,booking_time:$('time').value,guests:$('guests').value,special_request:$('requests').value.trim()||null,status:'Pending'};
  try{
   const {data,error}=await db.from('bookings').insert(item).select('id').single();
@@ -174,7 +177,7 @@ $('exportBtn').onclick=async()=>{
  if(error){alert('Could not export bookings: '+error.message);return}
  if(!a.length){alert('No bookings to export.');return}
  const cols=['id','name','phone','booking_date','booking_time','guests','special_request','status','created_at'];
- const csv=[cols.join(','),...a.map(r=>cols.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\\n');
+ const csv=[cols.join(','),...a.map(r=>cols.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');
  const blob=new Blob([csv],{type:'text/csv'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='boomby-door-bookings.csv';link.click();URL.revokeObjectURL(url)
 };
 
